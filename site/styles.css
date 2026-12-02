@@ -208,19 +208,13 @@ h1 {
 .example {
   margin: 0;
   border-block-start: 1px solid var(--edge);
-  padding: clamp(18px, 4vw, 34px);
+  padding: clamp(12px, 2.8vw, 22px) clamp(18px, 4vw, 34px);
 }
 
 .example img {
   display: block;
   inline-size: 100%;
   block-size: auto;
-}
-
-.example figcaption {
-  margin-block-start: 12px;
-  color: var(--muted);
-  font-size: 0.875rem;
 }
 
 .signature {
