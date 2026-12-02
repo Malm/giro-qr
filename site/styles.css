@@ -1,0 +1,134 @@
+@font-face {
+  font-family: Bricolage;
+  src: url("assets/BricolageGrotesque-Regular.ttf") format("truetype");
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: Bricolage;
+  src: url("assets/BricolageGrotesque96pt-SemiBold.ttf") format("truetype");
+  font-style: normal;
+  font-weight: 600;
+  font-display: swap;
+}
+
+:root {
+  color-scheme: light;
+  --paper: #fff;
+  --panel: #f1f1f3;
+  --edge: #d5d6db;
+  --ink: #24262b;
+  --muted: #505258;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  min-block-size: 100svh;
+  margin: 0;
+  padding: clamp(24px, 10vh, 96px) 20px 36px;
+  background: var(--paper);
+  color: var(--ink);
+  font: 400 1rem/1.6 Bricolage, system-ui, sans-serif;
+  text-align: center;
+}
+
+main {
+  max-inline-size: 800px;
+  margin-inline: auto;
+  border: 1px solid var(--edge);
+}
+
+.masthead {
+  padding: 48px 24px 43px;
+  border-block-end: 1px solid var(--edge);
+  background: var(--panel);
+}
+
+.mark {
+  display: block;
+  inline-size: 92px;
+  block-size: auto;
+  margin: 0 auto 21px;
+}
+
+h1 {
+  margin: 0;
+  font-size: clamp(3rem, 2.45rem + 3.2vw, 4.65rem);
+  font-weight: 600;
+  letter-spacing: -0.035em;
+  line-height: 1;
+}
+
+.content {
+  max-inline-size: 63ch;
+  margin-inline: auto;
+  padding: 37px 24px 45px;
+  color: var(--muted);
+}
+
+.content p {
+  margin: 0 auto 15px;
+  text-wrap: pretty;
+}
+
+.content .lead {
+  max-inline-size: 30ch;
+  margin-block-end: 16px;
+  color: var(--ink);
+  font-size: clamp(1.2rem, 1.08rem + 0.6vw, 1.52rem);
+  font-weight: 600;
+  line-height: 1.36;
+  text-wrap: balance;
+}
+
+.install {
+  display: inline-flex;
+  min-block-size: 46px;
+  align-items: center;
+  justify-content: center;
+  margin-block-start: 7px;
+  border-radius: 6px;
+  padding: 9px 18px;
+  background: var(--ink);
+  color: var(--paper);
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.install:hover {
+  background: #41434a;
+}
+
+.install:focus-visible {
+  outline: 2px solid var(--ink);
+  outline-offset: 4px;
+}
+
+::selection {
+  background: #dde0e5;
+  color: var(--ink);
+}
+
+@media (max-width: 430px) {
+  body {
+    padding-inline: 14px;
+  }
+
+  .masthead {
+    padding-block: 34px 32px;
+  }
+
+  .mark {
+    inline-size: 76px;
+    margin-block-end: 16px;
+  }
+
+  .content {
+    padding: 30px 21px 34px;
+  }
+}

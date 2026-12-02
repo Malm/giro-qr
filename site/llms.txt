@@ -1,0 +1,13 @@
+# Giro-QR
+
+> Giro-QR är en gratis, öppen skill som skapar en QR-bild för svenska fakturor med Bankgiro eller Plusgiro.
+
+Ge en agent fakturan som mejl, PDF eller foto. Agenten läser betaluppgifterna och använder Giro-QR för att skapa en PNG lokalt. Användaren skannar bilden med bankappens fakturaskanner och granskar uppgifterna där. Den lokala renderaren arbetar från lokala filer. Fakturaläsning beror på agenten och dess anslutningar.
+
+## Giro-QR
+
+- [Webbplats](https://giro-qr.puck.best/): Vad skillen gör.
+- [Installation](https://github.com/Malm/giro-qr#installera-i-codex): Kom igång i Codex med Node.js 22.18 eller nyare.
+- [Skillinstruktioner](https://github.com/Malm/giro-qr/blob/main/SKILL.md): Underlag, indata och lokal körning.
+- [Källkod](https://github.com/Malm/giro-qr): Publikt GitHub-repo.
+- [MIT-licens](https://github.com/Malm/giro-qr/blob/main/LICENSE): Licens för koden.
