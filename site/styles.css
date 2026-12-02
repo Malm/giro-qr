@@ -14,6 +14,14 @@
   font-display: swap;
 }
 
+@font-face {
+  font-family: "Permanent Marker";
+  src: url("assets/PermanentMarker-Regular.ttf") format("truetype");
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+}
+
 :root {
   color-scheme: light;
   --paper: #fff;
@@ -125,6 +133,33 @@ h1 {
   margin-block-start: 12px;
   color: var(--muted);
   font-size: 0.875rem;
+}
+
+.signature {
+  max-inline-size: 800px;
+  margin: 15px auto 0;
+  padding-inline-end: 10px;
+  text-align: end;
+}
+
+.signature a {
+  display: inline-flex;
+  min-block-size: 44px;
+  align-items: center;
+  padding-inline: 5px;
+  color: var(--muted);
+  font: 400 1rem/1.2 "Permanent Marker", cursive;
+  text-decoration: none;
+  transform: rotate(-5deg);
+}
+
+.signature a:hover {
+  color: var(--ink);
+}
+
+.signature a:focus-visible {
+  outline: 2px solid var(--ink);
+  outline-offset: 3px;
 }
 
 ::selection {
