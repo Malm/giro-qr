@@ -1,0 +1,3 @@
+interface:
+  display_name: "Giro-QR"
+  short_description: "Gör en skanningsbar QR-kod av en svensk faktura"

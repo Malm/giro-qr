@@ -1,0 +1,5 @@
+Twemoji graphics (v16.0.1) by Twitter, Inc. and the Twemoji contributors.
+Source: https://github.com/jdecked/twemoji/tree/v16.0.1
+License: Creative Commons Attribution 4.0 International.
+https://creativecommons.org/licenses/by/4.0/
+Bundled PNG graphics are unmodified. They are scaled when drawn in a card.
