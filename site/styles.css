@@ -94,27 +94,115 @@ h1 {
   text-wrap: balance;
 }
 
-.install {
+.install-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 4px 14px;
+  margin-block-start: 22px;
+}
+
+.install:not([hidden]),
+.source-link {
   display: inline-flex;
   min-block-size: 46px;
   align-items: center;
   justify-content: center;
-  margin-block-start: 7px;
-  border-radius: 6px;
-  padding: 9px 18px;
-  background: var(--ink);
-  color: var(--paper);
+  gap: 8px;
   font-weight: 600;
+}
+
+.install {
+  border: 0;
+  border-radius: 6px;
+  padding: 9px 15px;
+  background: #18395d;
+  color: var(--paper);
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.source-link {
+  padding-inline: 5px;
+  color: var(--ink);
   text-decoration: none;
 }
 
 .install:hover {
-  background: #41434a;
+  background: #244b75;
 }
 
-.install:focus-visible {
+.source-link:hover {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.install:focus-visible,
+.source-link:focus-visible,
+.prompt-preview :focus-visible {
   outline: 2px solid var(--ink);
   outline-offset: 4px;
+}
+
+.content .install-hint {
+  margin: 8px 0 0;
+  font-size: 0.875rem;
+}
+
+.prompt-preview {
+  max-inline-size: 48ch;
+  margin: 0 auto;
+  font-size: 0.875rem;
+}
+
+.prompt-preview summary {
+  display: list-item;
+  inline-size: fit-content;
+  margin-inline: auto;
+  padding: 8px 5px;
+  color: var(--ink);
+  cursor: pointer;
+}
+
+.prompt-preview textarea {
+  display: block;
+  inline-size: 100%;
+  border: 1px solid var(--edge);
+  border-radius: 6px;
+  padding: 10px 12px;
+  background: var(--panel);
+  color: var(--ink);
+  font: inherit;
+  resize: vertical;
+}
+
+.agents {
+  margin-block-start: 23px;
+  font-size: 0.875rem;
+}
+
+.agents p {
+  margin-block-end: 10px;
+}
+
+.agents ul {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 9px 15px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.agents li {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  color: var(--ink);
+  white-space: nowrap;
 }
 
 .example {
