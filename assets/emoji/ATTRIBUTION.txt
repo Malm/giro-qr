@@ -3,3 +3,8 @@ Source: https://github.com/jdecked/twemoji/tree/v16.0.1
 License: Creative Commons Attribution 4.0 International.
 https://creativecommons.org/licenses/by/4.0/
 Bundled PNG graphics are unmodified. They are scaled when drawn in a card.
+
+Additional Twemoji graphics (v15.0.0) are installed via @twemoji/svg.
+Artwork: https://github.com/jdecked/twemoji/tree/v15.0.0
+SVG packaging and optimization: https://github.com/boywithkeyboard/twemoji_svg
+The Twemoji artwork is licensed under CC BY 4.0 and scaled when drawn in a card.

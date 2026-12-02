@@ -1,6 +1,6 @@
 {
   "name": "giro-qr",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "private": true,
   "type": "module",
   "engines": {
@@ -8,6 +8,7 @@
   },
   "dependencies": {
     "@napi-rs/canvas": "1.0.13",
+    "@twemoji/svg": "15.0.0",
     "jsqr": "1.4.0",
     "qr-code-styling-node": "1.5.0",
     "zod": "4.3.6"

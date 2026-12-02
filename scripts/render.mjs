@@ -1,6 +1,7 @@
-import { readFileSync } from 'node:fs';
+import { readdirSync, readFileSync } from 'node:fs';
 import { writeFile } from 'node:fs/promises';
 import { createRequire } from 'node:module';
+import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { parseArgs } from 'node:util';
 import * as canvas from '@napi-rs/canvas';
@@ -11,7 +12,7 @@ import { buildPaymentQrPayload, PaymentForQrSchema } from './invoice-payload.ts'
 const require = createRequire(import.meta.url);
 const { QRCodeStyling } = require('qr-code-styling-node/lib/qr-code-styling.common.js');
 
-const emojiIcons = {
+const bundledEmojiIcons = {
   '🎒': '1f392.png',
   '🎾': '1f3be.png',
   '⚡': '26a1.png',
@@ -112,11 +113,26 @@ function lightLogoBackground(image) {
   return { color: `rgb(${background.join(', ')})`, artworkRadius };
 }
 
-async function loadSenderMark(logo, emoji) {
-  const symbol = emoji?.replaceAll('\uFE0F', '');
-  if (symbol && !Object.hasOwn(emojiIcons, symbol)) {
-    throw new Error('Välj en reservsymbol bland 🎒, 🎾, ⚡, 🏠 och 🧾.');
+async function loadEmojiMark(emoji) {
+  const symbol = emoji.trim().replace(/[\uFE0E\uFE0F]/gu, '');
+  if (!symbol) return null;
+
+  if (!Object.hasOwn(bundledEmojiIcons, symbol)) {
+    const directory = dirname(require.resolve('@twemoji/svg/package.json'));
+    const codepoints = Array.from(symbol, (character) => character.codePointAt(0).toString(16)).join('-');
+    const filename = readdirSync(directory).find((file) =>
+      file.replace(/-fe0f(?=[-.])/g, '') === `${codepoints}.svg`
+    );
+    if (filename) return { image: await canvas.loadImage(readFileSync(join(directory, filename))) };
+    process.stderr.write('Emojin saknas i det lokala biblioteket. Använder 🧾.\n');
   }
+
+  const filename = bundledEmojiIcons[symbol] ?? bundledEmojiIcons['🧾'];
+  const asset = new URL('../assets/emoji/' + filename, import.meta.url);
+  return { image: await canvas.loadImage(readFileSync(asset)) };
+}
+
+async function loadSenderMark(logo, emoji) {
   if (logo) {
     try {
       const bytes = readFileSync(logo);
@@ -134,9 +150,7 @@ async function loadSenderMark(logo, emoji) {
     }
     process.stderr.write('Logotypen kunde inte läsas som PNG, JPEG eller WebP.\n');
   }
-  if (!symbol) return null;
-  const path = fileURLToPath(new URL('../assets/emoji/' + emojiIcons[symbol], import.meta.url));
-  return { image: await canvas.loadImage(readFileSync(path)) };
+  return emoji ? loadEmojiMark(emoji) : null;
 }
 
 async function drawQr(payload, styled) {
