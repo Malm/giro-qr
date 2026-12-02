@@ -12,9 +12,15 @@ license: MIT
 4. Försök hitta ett litet märke för den som utfärdat fakturan. Börja med logotypen i underlaget eller en kvadratisk symbol från en verifierad officiell webbplats. Välj i andra hand en tydlig favicon eller Open Graph-bild som visar avsändarens märke. Sök med utställarens publika namn eller officiella domän. Håll fakturans innehåll och betalningsuppgifter i underlaget. Om rätt bild saknas, är otydlig i liten storlek eller inte går att hämta, välj en av de medföljande reservsymbolerna.
 5. Kör renderaren, visa PNG-filen i chatten och ange källan samt mottagare, belopp, konto, OCR eller meddelande och förfallodatum för granskning. Använd mejllänk om anslutningen lämnar en, annars ämne och datum. Användaren kontrollerar och signerar själv i bankappen.
 
+## När bilden visas på mobilen
+
+Om QR-bilden visas på samma mobil som ska skanna koden, visa bilden som vanligt och erbjud att mejla den. Säg till exempel ”Vill du att jag mejlar QR-bilden till dig så att du kan öppna den på en annan skärm och skanna den med mobilen?”
+
+Skicka PNG-bilden som bilaga när användaren har bett om det och bekräftat sin mejladress. Fråga efter adressen om den saknas. Om agenten saknar en mejlanslutning som kan skicka bilagor, föreslå att användaren sparar bilden och öppnar den på en annan enhet.
+
 ## Kör lokalt
 
-En engångsinstallation med en systeminstallerad Node 22.18 eller nyare. Kör `npm ci --ignore-scripts --no-audit --no-fund` i skillens mapp. Renderaren använder lokala filer. En mejlanslutning behövs för att läsa mejl.
+En engångsinstallation med en systeminstallerad Node 22.18 eller nyare. Kör `npm ci --ignore-scripts --no-audit --no-fund` i skillens mapp för att installera versionerna i `package-lock.json`. Renderaren använder lokala filer. En mejlanslutning behövs för att läsa mejl.
 
 Skapa en tillfällig JSON-fil i arbetsmappen med `title`, `recipient`, `amountMinorUnits` som ett heltal i öre, `currency` som `SEK`, `dueDate` som `YYYY-MM-DD` och ett av `bankgiro` och `plusgiro`. Lägg till `summary` för den korta fakturaraden samt `ocr`, `reference` (uttryckligt betalningsmeddelande), `invoiceDate` och `recipientOrgNumber` när de framgår. OCR och giro anges som strängar så att inledande nollor bevaras. En faktura per indatafil.
 
