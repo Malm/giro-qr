@@ -4,7 +4,7 @@
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>Giro-QR – skapa QR-kod till fakturor med Bankgiro och Plusgiro</title>
-    <meta name="description" content="Skapa en QR-kod som bankappen kan skanna från fakturor på mejl, i PDF eller på papper. Giro-QR är en öppen skill för Bankgiro och Plusgiro.">
+    <meta name="description" content="Saknar fakturan en skanningsbar avi? Giro-QR skapar en QR-bild lokalt hos din agent för svenska fakturor med Bankgiro eller Plusgiro.">
     <meta name="robots" content="index, follow, max-image-preview:large">
     <meta name="theme-color" content="#f1f1f3">
     <link rel="canonical" href="https://giro-qr.puck.best/">
@@ -59,11 +59,18 @@
         <h1>Giro-QR</h1>
       </header>
       <div class="content">
-        <p class="lead">Skapa en QR-kod till fakturor som bankappen inte kan skanna direkt.</p>
-        <p>Giro-QR är en gratis skill med öppen källkod. Ge din agent ett mejl, en PDF eller ett foto av en pappersfaktura med Bankgiro eller Plusgiro. Du får en bild att skanna i bankappen.</p>
-        <p>QR-bilden skapas lokalt på din dator.</p>
+        <p class="lead">Saknar fakturan en skanningsbar avi eller QR-kod?</p>
+        <p>Ge din agent fakturan som mejl, PDF eller foto. Giro-QR är en gratis skill med öppen källkod som gör en bild att skanna i bankappen. Den stöder Bankgiro och Plusgiro.</p>
+        <p>QR-bilden skapas lokalt hos din agent. Betaluppgifterna stannar på datorn när bilden skapas.</p>
         <a class="install" href="https://github.com/Malm/giro-qr#installera-i-codex">Installera från GitHub</a>
       </div>
+      <figure class="example">
+        <picture>
+          <source media="(max-width: 600px)" srcset="assets/agentchatt-mobil.webp" width="640" height="752">
+          <img src="assets/agentchatt.webp" width="1440" height="784" alt="I en agentchatt ber användaren om fakturan från fritids. Agenten hittar oktoberfakturan och visar ett kort med belopp, OCR och QR-kod." decoding="async">
+        </picture>
+        <figcaption>Simulerad agentchatt med testuppgifter.</figcaption>
+      </figure>
     </main>
   </body>
 </html>

@@ -109,6 +109,24 @@ h1 {
   outline-offset: 4px;
 }
 
+.example {
+  margin: 0;
+  border-block-start: 1px solid var(--edge);
+  padding: clamp(18px, 4vw, 34px);
+}
+
+.example img {
+  display: block;
+  inline-size: 100%;
+  block-size: auto;
+}
+
+.example figcaption {
+  margin-block-start: 12px;
+  color: var(--muted);
+  font-size: 0.875rem;
+}
+
 ::selection {
   background: #dde0e5;
   color: var(--ink);
