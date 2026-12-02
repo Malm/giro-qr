@@ -184,4 +184,8 @@ h1 {
   .content {
     padding: 30px 21px 34px;
   }
+
+  .example {
+    padding-inline: 12px;
+  }
 }
